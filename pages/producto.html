@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Productos - Ilusiones Industriales</title>
+    <link rel="stylesheet" href="../css/productos.css" type="text/css">
+</head>
+<body>
+    <iframe src="cabecera.html" width="100%" height="420px"></iframe>
+    
+    <main class="productos-contenedor">
+        <h2 class="titulo-seccion">Nuestros Productos</h2>
+        
+        <div class="categorias">
+            <button class="btn-categoria active" data-categoria="todos">Todos los productos</button>
+            <button class="btn-categoria" data-categoria="tcg">Juguetes Coleccionables</button>
+            <button class="btn-categoria" data-categoria="musica">Productos Originales</button>
+            <button class="btn-categoria" data-categoria="accesorios">Exclusivos</button>
+        </div>
+        
+        <div class="grid-productos">
+            <div class="producto" data-categoria="tcg">
+                <img src="../image/aottoys.webp" alt="Mazo de Pokémon TCG">
+                <div class="info-producto">
+                    <h3>mobile legends x attack on titan</h3>
+                    <p class="precio">$199.99</p>
+                    <p class="descripcion">Juguetes coleccionables</p>
+                    <button class="btn-comprar">Añadir al carrito</button>
+                </div>
+            </div>
+            
+            <div class="producto" data-categoria="tcg">
+                <img src="../image/naruto.jpg" alt="Sobre de Yu-Gi-Oh!">
+                <div class="info-producto">
+                    <h3>Naruto Shippuden</h3>
+                    <p class="precio">$49.99</p>
+                    <p class="descripcion">Juguete coleccionable.</p>
+                    <button class="btn-comprar">Añadir al carrito</button>
+                </div>
+            </div>
+            
+            <div class="producto" data-categoria="musica">
+                <img src="../image/sasuke.webp" alt="Guitarra eléctrica">
+                <div class="info-producto">
+                    <h3>Sasuke Uchiha</h3>
+                    <p class="precio">$49.99</p>
+                    <p class="descripcion">Juguete coleccionable.</p>
+                    <button class="btn-comprar">Añadir al carrito</button>
+                </div>
+            </div>
+            
+            <div class="producto" data-categoria="accesorios">
+                <img src="../image/madarauchiha.webp" alt="Fundas para cartas">
+                <div class="info-producto">
+                    <h3>Madara Uchiha</h3>
+                    <p class="precio">$59.99</p>
+                    <p class="descripcion">Juguete coleccionable.</p>
+                    <button class="btn-comprar">Añadir al carrito</button>
+                </div>
+            </div>
+            
+            <div class="producto" data-categoria="musica">
+                <img src="../image/narutozorrode9colas.webp" alt="Batería">
+                <div class="info-producto">
+                    <h3>Naruto zorro de 9 colas</h3>
+                    <p class="precio">$99.99</p>
+                    <p class="descripcion">Juguete coleccionable y unico.</p>
+                    <button class="btn-comprar">Añadir al carrito</button>
+                </div>
+            </div>
+            
+            <div class="producto" data-categoria="accesorios">
+                <img src="../image/susanosasuke.jpg" alt="Figura de Kurt Cobain">
+                <div class="info-producto">
+                    <h3>Sasuke Susano</h3>
+                    <p class="precio">$99.99</p>
+                    <p class="descripcion">Juguete coleccionable y exclusivo.</p>
+                    <button class="btn-comprar">Añadir al carrito</button>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <iframe src="pie.html" width="100%" height="380px"></iframe>
+    
+    <script>
+        // Filtrado de productos por categoría
+        document.addEventListener('DOMContentLoaded', function() {
+            const botonesCategoria = document.querySelectorAll('.btn-categoria');
+            const productos = document.querySelectorAll('.producto');
+            
+            botonesCategoria.forEach(boton => {
+                boton.addEventListener('click', function() {
+                    // Quitar clase active de todos los botones
+                    botonesCategoria.forEach(btn => btn.classList.remove('active'));
+                    // Añadir clase active al botón clickeado
+                    this.classList.add('active');
+                    
+                    const categoria = this.getAttribute('data-categoria');
+                    
+                    // Mostrar u ocultar productos según la categoría
+                    productos.forEach(producto => {
+                        if (categoria === 'todos' || producto.getAttribute('data-categoria') === categoria) {
+                            producto.style.display = 'block';
+                        } else {
+                            producto.style.display = 'none';
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>
